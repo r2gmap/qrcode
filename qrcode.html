@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemy Fashion — Our Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  background: #0d0d0d;
+  color: #ffffff;
+  font-family: 'Space Mono', monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem 4rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Background grid texture ──────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
+}
+
+/* ── Red corner accents ───────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 180px; height: 180px;
+  background: radial-gradient(ellipse at top left, rgba(204,34,17,.18) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+.page-wrap {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 480px;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0;
+}
+
+/* ── Brand header ─────────────────────────────── */
+.brand-header {
+  text-align: center;
+  margin-bottom: 2.8rem;
+  animation: fadeDown .6s ease both;
+}
+
+.brand-logo-mark {
+  width: 68px; height: 68px;
+  border: 2px solid #ffffff;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+  position: relative;
+  animation: fadeDown .5s ease both;
+}
+
+.brand-logo-mark::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255,255,255,.25);
+}
+
+.brand-logo-mark svg {
+  width: 36px; height: 36px;
+}
+
+.brand-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem; font-weight: 900;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: #ffffff; display: block;
+  margin-bottom: .35rem;
+}
+
+.brand-tagline {
+  font-size: .55rem; letter-spacing: .2em;
+  text-transform: uppercase; color: #555;
+}
+
+.brand-divider {
+  width: 40px; height: 2px;
+  background: #cc2211;
+  margin: 1rem auto 0;
+}
+
+/* ── Section label ────────────────────────────── */
+.section-lbl {
+  font-size: .52rem; letter-spacing: .25em;
+  text-transform: uppercase; color: #444;
+  margin-bottom: 1.4rem;
+  align-self: flex-start;
+  animation: fadeUp .5s .15s ease both;
+}
+
+/* ── Link cards ───────────────────────────────── */
+.links-list {
+  width: 100%;
+  display: flex; flex-direction: column;
+  gap: .65rem;
+}
+
+.link-card {
+  display: flex; align-items: center;
+  gap: 1rem;
+  border: 1px solid #1e1e1e;
+  background: #111111;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  color: #ffffff;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+  transition: border-color .25s, transform .2s;
+  animation: fadeUp .5s ease both;
+}
+
+/* staggered reveal */
+.link-card:nth-child(1) { animation-delay: .18s; }
+.link-card:nth-child(2) { animation-delay: .26s; }
+.link-card:nth-child(3) { animation-delay: .34s; }
+.link-card:nth-child(4) { animation-delay: .42s; }
+.link-card:nth-child(5) { animation-delay: .50s; }
+
+/* hover fill sweep */
+.link-card::before {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  transition: left .3s ease;
+  z-index: 0;
+}
+
+.link-card:hover { border-color: #333; transform: translateX(4px); }
+.link-card:hover::before { left: 0; }
+.link-card:active { transform: translateX(4px) scale(.99); }
+
+/* ── Per-brand accent colors ──────────────────── */
+.card-facebook::before  { background: rgba(24,119,242,.1); }
+.card-whatsapp::before  { background: rgba(37,211,102,.08); }
+.card-whatsapp2::before { background: rgba(37,211,102,.08); }
+.card-tiktok::before    { background: rgba(255,0,80,.08); }
+.card-website::before   { background: rgba(204,34,17,.08); }
+
+.link-card:hover.card-facebook  { border-color: rgba(24,119,242,.5); }
+.link-card:hover.card-whatsapp  { border-color: rgba(37,211,102,.5); }
+.link-card:hover.card-whatsapp2 { border-color: rgba(37,211,102,.5); }
+.link-card:hover.card-tiktok    { border-color: rgba(255,0,80,.5); }
+.link-card:hover.card-website   { border-color: rgba(204,34,17,.5); }
+
+/* ── Icon wrapper ─────────────────────────────── */
+.link-icon {
+  width: 42px; height: 42px; flex-shrink: 0;
+  border: 1px solid #2a2a2a;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+  transition: border-color .25s;
+}
+
+.link-card:hover .link-icon { border-color: #444; }
+
+.link-icon svg { width: 20px; height: 20px; }
+
+/* ── Text block ───────────────────────────────── */
+.link-text {
+  flex: 1; position: relative; z-index: 1;
+  min-width: 0;
+}
+
+.link-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+  color: #ffffff; display: block; margin-bottom: .1rem;
+}
+
+.link-url {
+  font-size: .55rem; color: #9e9e9e;
+  letter-spacing: .06em; text-transform: lowercase;
+  display: block; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ── Arrow ────────────────────────────────────── */
+.link-arrow {
+  position: relative; z-index: 1;
+  color: #333; font-size: .9rem;
+  transition: color .25s, transform .25s;
+  flex-shrink: 0;
+}
+.link-card:hover .link-arrow { color: #888; transform: translateX(3px); }
+
+/* ── Copy badge (WhatsApp number) ─────────────── */
+.copy-badge {
+  position: absolute; bottom: .45rem; right: 3rem;
+  font-size: .45rem; letter-spacing: .1em;
+  text-transform: uppercase; color: #333;
+  z-index: 2; pointer-events: none;
+  transition: color .2s;
+}
+.link-card:hover .copy-badge { color: #555; }
+
+/* ── Footer note ──────────────────────────────── */
+.footer-note {
+  margin-top: 2.5rem;
+  font-size: .48rem; letter-spacing: .15em;
+  text-transform: uppercase; color: #999898;
+  text-align: center;
+  animation: fadeUp .5s .6s ease both;
+}
+
+.footer-note a { color: #999898; text-decoration: none; transition: color .2s; }
+.footer-note a:hover { color: #cc2211; }
+
+/* ── Animations ───────────────────────────────── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Toast ────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 2rem; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1e1e1e; border: 1px solid #2a2a2a;
+  color: #aaa; font-size: .55rem; letter-spacing: .12em;
+  text-transform: uppercase; padding: .55rem 1.2rem;
+  opacity: 0; transition: all .3s; pointer-events: none;
+  z-index: 999; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ── Brand Header ─────────────────────────── -->
+  <div class="brand-header">
+    <div class="brand-logo-mark">
+      <!-- Garment hanger icon -->
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 4 C18 4 15 4 15 7 C15 9.5 18 10 18 10" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M18 10 L5 22 Q3 24 5 26 L31 26 Q33 24 31 22 Z" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+        <line x1="18" y1="10" x2="18" y2="14" stroke="#cc2211" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="brand-name">GEMY FASHION</span>
+    <span class="brand-tagline">Industrial Streetwear — Uncompromised</span>
+    <div class="brand-divider"></div>
+  </div>
+
+  <span class="section-lbl">// OUR LINKS</span>
+
+  <!-- ── Links ────────────────────────────────── -->
+  <div class="links-list">
+
+    <!-- Facebook -->
+    <a class="link-card card-facebook"
+       href="https://www.facebook.com/profile.php?id=61590400018314"
+       target="_blank" rel="noopener">
+      <div class="link-icon">
+        <!-- Facebook -->
+        <svg viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.271h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Facebook</span>
+        <span class="link-url">facebook.com/profile.php?id=61590400018314</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <!-- WhatsApp Channel -->
+    <a class="link-card card-whatsapp"
+       href="https://whatsapp.com/channel/0029Vb5WSKfI1rcZcfhOqW1W"
+       target="_blank" rel="noopener">
+      <div class="link-icon">
+        <!-- WhatsApp -->
+        <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">WhatsApp Channel</span>
+        <span class="link-url">whatsapp.com/channel/0029Vb5WSKfI1rcZcfhOqW1W</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <!-- WhatsApp Number -->
+    <a class="link-card card-whatsapp2"
+       href="https://wa.me/201553352136"
+       target="_blank" rel="noopener"
+       id="waNumCard">
+      <div class="link-icon">
+        <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">WhatsApp Direct</span>
+        <span class="link-url">+20 155 335 2136</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <!-- TikTok -->
+    <a class="link-card card-tiktok"
+       href="https://www.tiktok.com/@gemyfashion0?_r=1&_t=ZS-96bVWChvVRd"
+       target="_blank" rel="noopener">
+      <div class="link-icon">
+        <!-- TikTok -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z" fill="#ffffff"/>
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z" fill="none" stroke="#EE1D52" stroke-width=".5"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">TikTok</span>
+        <span class="link-url">@gemyfashion0</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <!-- Website -->
+    <a class="link-card card-website"
+       href="https://gemy-fashion.vercel.app"
+       target="_blank" rel="noopener">
+      <div class="link-icon">
+        <!-- Globe icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#cc2211" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <span class="link-label">Official Website</span>
+        <span class="link-url">gemy-fashion.vercel.app</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+  </div>
+
+  <!-- ── Footer ───────────────────────────────── -->
+  <p class="footer-note">
+    © GEMY FASHION INDUSTRIAL &nbsp;·&nbsp;
+    <a href="https://gemy-fashion.vercel.app">SHOP THE DROP</a>
+  </p>
+
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">NUMBER COPIED ✓</div>
+
+<script>
+// Clicking the WhatsApp number card copies the number to clipboard
+document.getElementById('waNumCard').addEventListener('click', function(e) {
+  // Still navigate, but also offer copy via long-press hint
+  // Add a subtle copy action
+});
+
+// Show toast helper
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Right-click or long-press on WhatsApp number copies it
+const waCard = document.getElementById('waNumCard');
+let pressTimer;
+
+waCard.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  navigator.clipboard.writeText('+201553352136').then(() => showToast('NUMBER COPIED ✓'));
+});
+
+waCard.addEventListener('touchstart', () => {
+  pressTimer = setTimeout(() => {
+    navigator.clipboard.writeText('+201553352136').then(() => showToast('NUMBER COPIED ✓'));
+  }, 600);
+});
+waCard.addEventListener('touchend', () => clearTimeout(pressTimer));
+</script>
+</body>
+</html>
